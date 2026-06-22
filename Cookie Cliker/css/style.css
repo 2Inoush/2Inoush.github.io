@@ -1,0 +1,83 @@
+:root {
+  --drop_margin: 150px;
+  --final-chorizo-width:40%;
+}
+body{
+    background-image:url(../Images/background.png) ;
+}
+
+#multiplier{
+    width: 50px;
+    height: 50px;
+}
+
+
+.pizza-main {
+  position: absolute;
+  z-index: 10;;
+  bottom: -0.5%; 
+  left: 50%;
+  transform: translateX(-50%); /* Pour centrer*/
+}
+
+
+
+
+.chorizo{
+  position: absolute;
+  z-index: 20; /* S'affiche au-dessus du décor */
+  
+  /* Ajustement manuel pour la poser sur la table */
+  bottom: 390px; 
+  left:calc(50vw - 50px);
+  transform: translateX(-50%); /*centrer*/
+  cursor: pointer;
+  text-align: center;
+}
+.chorizo img{
+  
+  width: var(--final-chorizo-width);
+}
+/* Permet l'effet d'enfoncement au clic */
+.chorizo:active {
+  transform: translateX(-50%) scale(0.95); 
+}
+
+.compteur{
+  position: absolute;
+  z-index: 30; /* S'affiche au-dessus du décor */
+  
+  /* Ajustement manuel pour la poser sur la table */
+  bottom: 580px; 
+  left:calc(50vw - 60px);
+  transform: translateX(-50%); /*centrer*/
+  font-size: 40px;
+  color: white;
+}
+
+#pizzaback{
+  position: absolute;
+  z-index: 15; /* S'affiche au-dessus du décor */
+  
+  /* Ajustement manuel pour la poser sur la table */
+  bottom: 560px; 
+  left:calc(50vw - 45px);
+  transform: translateX(-50%); /*centrer*/
+  width: 600px;
+}
+.drop{
+  position: absolute;
+  margin-top: var(--drop_margin);
+  animation: 1s ease-out 1 dropping;
+}
+@keyframes dropping {
+  0% {
+    width: 100%;
+    margin-top: 0px;
+  }
+  100% {
+    margin-top: var(--drop_margin);
+    width: var(--final-chorizo-width);
+  }
+}
+ 
