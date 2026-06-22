@@ -10,29 +10,35 @@
 <body>
     <main>
 
+        <h2>Bienvenue dans Pizza Clicker</h2>
+
         <div id="backcompteur" class="backcompteur">
                 <img src="Images/PointsImages.png" id="pizzaback">
         </div>
 
-        <div id="affichage" class="compteur">0</div>
+        <div id="affichage" class="compteur centrer">0</div>
 
-        <div class="chorizo">
+
+        <div class="chorizo z-20 centrer">
             <img src="Images/chorizo.png" alt="Chorizo" id="click">
-            <img src="Images/chorizo.png" alt="Chorizo" id="click" class="drop">
         </div>
 
-        <div class="pizza-main">
+        <div class="pizza-main centrer">
             <img src='Images/pizza1 (2).png'/>
         </div>
 
         <div>
-            Multiply (<span id="multi_cost">10 </span>)
-            <img src='Images/lapin.jpg' id="multiplier" />
-        </div>
+            <div class="objets2">
+                <img src='Images/couteau.jpg' id="multiplier" class="objet_achetable"/>
+                Multiplicateur (<span id="multi_cost">10</span>)
+            </div>
 
-        <div id="autoclic">
-            Acheter
+            <div class="objets1">
+                <img src='Images/autoclicker.jpg' id="autoclic" class="objet_achetable"/>
+                autoclicker (<span id="auto_cost">200</span>)
+            </div>
         </div>
+        
     </main>
 </body>
 </html>

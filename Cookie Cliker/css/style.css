@@ -1,3 +1,10 @@
+
+h2{
+    text-align: center;
+    color: white;
+    font-size: 50px;
+    margin-top: 20px;
+}
 :root {
   --drop_margin: 150px;
   --final-chorizo-width:40%;
@@ -6,51 +13,91 @@ body{
     background-image:url(../Images/background.png) ;
 }
 
-#multiplier{
-    width: 50px;
-    height: 50px;
+.objet_achetable{
+    width: 120px;
+    height: 120px;
+    border-radius: 20px;
+    cursor: pointer;
 }
 
+.objets1{
+  background-color: rgba(0, 0, 0, 0.5); /* Fond semi-transparent pour une meilleure lisibilité */
+  position: absolute;
+  border-radius: 20px;
+  gap: 20px;
+  color: white;
+  
+  z-index: 30; /* S'affiche au-dessus du décor */
+  
+  /* Ajustement manuel pour la poser sur la table */
+  bottom: 200px;
+  font-size: 25px;
+  color: white;
+}
+
+.objets2{
+  background-color: rgba(0, 0, 0, 0.5); /* Fond semi-transparent pour une meilleure lisibilité */
+  position: absolute;
+  border-radius: 20px;
+  gap: 20px;
+  color: white;
+  
+  z-index: 30; /* S'affiche au-dessus du décor */
+  
+  /* Ajustement manuel pour la poser sur la table */
+  bottom: 350px;
+  font-size: 25px;
+  color: white;
+}
 
 .pizza-main {
   position: absolute;
   z-index: 10;;
   bottom: -0.5%; 
   left: 50%;
-  transform: translateX(-50%); /* Pour centrer*/
 }
 
 
+.drop{
+  position: absolute;
+  margin-top: var(--drop_margin);
+  animation: 1s ease-out 1 dropping;
+}
 
-
+.z-20{
+  z-index: 20;
+}
 .chorizo{
   position: absolute;
-  z-index: 20; /* S'affiche au-dessus du décor */
   
   /* Ajustement manuel pour la poser sur la table */
-  bottom: 390px; 
+  bottom: 160px; 
   left:calc(50vw - 50px);
-  transform: translateX(-50%); /*centrer*/
   cursor: pointer;
   text-align: center;
-}
-.chorizo img{
-  
-  width: var(--final-chorizo-width);
+  height: 300px;
+  width: 300px;
 }
 /* Permet l'effet d'enfoncement au clic */
 .chorizo:active {
   transform: translateX(-50%) scale(0.95); 
 }
 
+.chorizo img{
+  
+  width: var(--final-chorizo-width);
+}
+.centrer{
+
+  transform: translateX(-50%); /*centrer*/
+}
 .compteur{
   position: absolute;
   z-index: 30; /* S'affiche au-dessus du décor */
   
   /* Ajustement manuel pour la poser sur la table */
-  bottom: 580px; 
+  bottom: 510px; 
   left:calc(50vw - 60px);
-  transform: translateX(-50%); /*centrer*/
   font-size: 40px;
   color: white;
 }
@@ -60,15 +107,10 @@ body{
   z-index: 15; /* S'affiche au-dessus du décor */
   
   /* Ajustement manuel pour la poser sur la table */
-  bottom: 560px; 
+  bottom: 490px; 
   left:calc(50vw - 45px);
   transform: translateX(-50%); /*centrer*/
   width: 600px;
-}
-.drop{
-  position: absolute;
-  margin-top: var(--drop_margin);
-  animation: 1s ease-out 1 dropping;
 }
 @keyframes dropping {
   0% {
@@ -80,4 +122,11 @@ body{
     width: var(--final-chorizo-width);
   }
 }
- 
+
+/* Étape 14 : Style pour masquer l'interactivité si pas assez de sous */
+.desactive {
+    opacity: 0.4;
+    filter: grayscale(100%);
+    pointer-events: none; /* Bloque physiquement le clic JavaScript */
+    cursor: not-allowed;
+}
